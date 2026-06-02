@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Clinic Appointment Scheduler</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="schedule-panel" aria-labelledby="schedule-title">
+        <div class="top-bar">
+          <div>
+            <p class="eyebrow">Front desk</p>
+            <h1 id="schedule-title">Clinic appointments</h1>
+          </div>
+          <div class="date-chip" id="clinic-date">Loading</div>
+        </div>
+
+        <div class="status-row" aria-live="polite">
+          <span id="summary-text">Loading slots...</span>
+          <button class="ghost-button" id="refresh-button" type="button">Refresh</button>
+        </div>
+
+        <div class="slot-grid" id="slot-grid" aria-label="Available appointment slots"></div>
+      </section>
+
+      <aside class="booking-panel" aria-labelledby="booking-title">
+        <div class="booking-empty" id="empty-state">
+          <p class="eyebrow">Booking request</p>
+          <h2 id="booking-title">Select an open slot</h2>
+          <p>Available times can be booked immediately. Booked slots stay locked even if two patients submit at once.</p>
+        </div>
+
+        <form class="booking-form hidden" id="booking-form" novalidate>
+          <div>
+            <p class="eyebrow">Booking request</p>
+            <h2 id="selected-slot-title">Appointment</h2>
+          </div>
+
+          <input type="hidden" name="slotId" id="slot-id" />
+
+          <label>
+            Patient name
+            <input name="patientName" autocomplete="name" required minlength="2" maxlength="80" />
+            <span class="field-error" data-error-for="patientName"></span>
+          </label>
+
+          <label>
+            Email
+            <input name="email" type="email" autocomplete="email" required />
+            <span class="field-error" data-error-for="email"></span>
+          </label>
+
+          <label>
+            Phone
+            <input name="phone" autocomplete="tel" required />
+            <span class="field-error" data-error-for="phone"></span>
+          </label>
+
+          <label>
+            Appointment reason
+            <textarea name="reason" rows="4" required minlength="5" maxlength="300"></textarea>
+            <span class="field-error" data-error-for="reason"></span>
+          </label>
+
+          <div class="form-actions">
+            <button class="secondary-button" id="cancel-button" type="button">Cancel</button>
+            <button class="primary-button" id="submit-button" type="submit">Book appointment</button>
+          </div>
+
+          <p class="form-message" id="form-message" aria-live="polite"></p>
+        </form>
+      </aside>
+    </main>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
